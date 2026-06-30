@@ -1,0 +1,2223 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fone Doctors — Master SEO Console & Fixes Checklist</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --card-border: #cbd5e1;
+      --primary: #be1622;
+      --primary-hover: #9f1019;
+      --accent-blue: #2563eb;
+      --accent-green: #16a34a;
+      --accent-yellow: #ca8a04;
+      --accent-purple: #7c3aed;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --font-main: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-main);
+      min-height: 100vh;
+      padding: 40px 20px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1680px;
+      margin: 0 auto;
+    }
+
+    /* HEADER */
+    header {
+      border-bottom: 2px solid var(--card-border);
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .brand-section {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .brand {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .brand span {
+      color: var(--primary);
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    /* METADATA BAR */
+    .meta-bar {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 16px 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-bottom: 28px;
+      font-size: 13px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+
+    .meta-item strong {
+      color: var(--text);
+    }
+
+    .meta-item span {
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* PROGRESS MONITOR */
+    .progress-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 16px 24px;
+      border-radius: 12px;
+      margin-bottom: 28px;
+      position: sticky;
+      top: 20px;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+
+    .progress-bar-lbl {
+      font-size: 12px;
+      font-weight: 800;
+      min-width: 140px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .pbar-track {
+      flex: 1;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .pbar-fill {
+      height: 100%;
+      background: var(--accent-green);
+      border-radius: 6px;
+      transition: width 0.4s ease;
+      width: 0%;
+    }
+
+    .pbar-pct {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--accent-green);
+      min-width: 55px;
+      text-align: right;
+    }
+
+    /* SEARCH FILTER PANEL */
+    .filter-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 28px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-box input {
+      padding-left: 40px;
+      height: 44px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--text);
+      border-radius: 8px;
+      font-family: var(--font-main);
+      font-size: 13px;
+      width: 100%;
+    }
+
+    .search-box::before {
+      content: '🔍';
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      opacity: 0.5;
+    }
+
+    /* SECTIONS */
+    .section-container {
+      margin-bottom: 40px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      border-left: 4px solid var(--primary);
+      padding-left: 12px;
+    }
+
+    .section-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: #f1f5f9;
+      color: var(--text-muted);
+      border: 1px solid #e2e8f0;
+      text-transform: uppercase;
+    }
+
+    /* TABLES */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      margin-bottom: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--text-muted);
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--card-border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--card-border);
+      vertical-align: top;
+      line-height: 1.5;
+      word-wrap: break-word;
+    }
+
+    tr.main-row {
+      transition: background 0.15s ease;
+    }
+
+    tr.main-row:hover td {
+      background: #f8fafc;
+    }
+
+    /* TARGET HIGHLIGHT */
+    tr:target {
+      background-color: #fee2e2 !important;
+      outline: 2px solid var(--primary);
+      animation: highlight-fade 2.5s ease-out;
+    }
+    @keyframes highlight-fade {
+      from { background-color: #fee2e2; }
+      to { background-color: transparent; }
+    }
+
+    /* STATUS ROW STYLING */
+    tr.done-row td {
+      text-decoration: line-through;
+      color: var(--text-muted) !important;
+      opacity: 0.65;
+    }
+
+    tr.done-row td strong, tr.done-row td span, tr.done-row td code {
+      color: var(--text-muted) !important;
+    }
+
+    tr.done-row td input.remarks-input {
+      text-decoration: none;
+      background: #f1f5f9;
+      color: #94a3b8;
+    }
+
+    /* CHECKBOXES */
+    .checkbox-cell {
+      width: 60px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .chk {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      accent-color: var(--accent-green);
+    }
+
+    /* BADGES & TAGS */
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-red { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+    .badge-yellow { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .badge-blue { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+    .badge-green { background: #dcfce7; color: #14532d; border-color: #86efac; }
+    .badge-purple { background: #f3e8ff; color: #6b21a8; border-color: #e9d5ff; }
+    .badge-gray { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+
+    .tag {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: var(--text-muted);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-weight: 600;
+      margin: 1px;
+      display: inline-block;
+    }
+
+    .tag-kw {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: var(--accent-blue);
+    }
+
+    /* BUTTONS */
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-main);
+    }
+
+    .btn:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+    }
+
+    .btn-secondary:hover {
+      background: #f1f5f9;
+      color: var(--text);
+      border-color: #cbd5e1;
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+    }
+    .btn-danger:hover {
+      background: #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .card-info {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      padding: 16px 20px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    input, select, textarea {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-family: var(--font-main);
+      font-size: 13px;
+      width: 100%;
+    }
+
+    .remarks-input {
+      width: 100%;
+      padding: 6px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 12.5px;
+      background: #f8fafc;
+      transition: all 0.15s ease;
+      min-width: 160px;
+    }
+
+    .remarks-input:focus {
+      background: #ffffff;
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(190, 22, 34, 0.1);
+    }
+
+    /* HISTORY LOG PANEL */
+    .history-panel {
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 40px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .history-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .history-filters {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+    }
+
+    .history-filters label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .history-filters input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+      accent-color: var(--primary);
+    }
+
+    .history-id-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .history-id-link:hover {
+      text-decoration: underline;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      padding: 12px 20px;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      z-index: 1000;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast-icon {
+      color: var(--accent-green);
+      font-weight: 800;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+    }
+
+    /* PRINT RULES */
+    @media print {
+      body { background: #fff; color: #000; padding: 0; }
+      .progress-bar-wrap, .filter-panel, .header-actions, .history-panel, form { display: none !important; }
+      .table-wrap { border: 1px solid #ddd; background: #fff; }
+      th { background: #f0f0f0; color: #000; }
+      td { border-bottom: 1px solid #ddd; }
+      tr.done-row td { opacity: 0.4; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- HEADER -->
+    <header>
+      <div class="brand-section">
+        <div class="brand">fone <span>doctors</span></div>
+        <div class="subtitle">Master SEO Audit & Step-by-Step Fixes Checklist (Strategic Console)</div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-secondary" onclick="resetChecklist()">🔄 Reset Checklist</button>
+        <button class="btn" onclick="exportChecklistExcel()">📥 Download Master Excel (.xlsx)</button>
+      </div>
+    </header>
+
+    <!-- METADATA -->
+    <div class="meta-bar">
+      <div class="meta-item">
+        <strong>fonedoctors.co.uk</strong>
+        <span>Audit Domain</span>
+      </div>
+      <div class="meta-item">
+        <strong>8 London Bridge Walk, London, SE1 2SX</strong>
+        <span>GBP Office NAP Address</span>
+      </div>
+      <div class="meta-item">
+        <strong>2,700+ Trustpilot rating stars</strong>
+        <span>Review Profile Status</span>
+      </div>
+      <div class="meta-item">
+        <strong>41 Planned Sitemap URLs & 40 Global Fixes</strong>
+        <span>Audit & Fix Scope</span>
+      </div>
+    </div>
+
+    <!-- DYNAMIC PROGRESS MONITOR -->
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-lbl">SEO Fixes Completed:</div>
+      <div class="pbar-track"><div class="pbar-fill" id="checklist-pct-fill"></div></div>
+      <div class="pbar-pct" id="checklist-pct-lbl">0%</div>
+    </div>
+
+    <!-- FILTER & SEARCH PANEL -->
+    <div class="filter-panel">
+      <div class="search-box">
+        <input type="text" id="search-filter" placeholder="Search checklist by ID, path, keywords, description, remarks or actions..." oninput="triggerFilter()">
+      </div>
+    </div>
+
+    <!-- RENDER TARGET FOR SECTIONS -->
+    <div id="checklist-sections-root"></div>
+
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast-notif">
+    <span class="toast-icon">✓</span>
+    <span id="toast-message">Action completed successfully</span>
+  </div>
+
+  <script>
+    // 40 GLOBAL TECHNICAL & ON-PAGE FIXES
+    const GLOBAL_FIXES = [
+      {
+        id: "G-01",
+        category: "Technical",
+        title: "Canonical Domain Staging Redirect",
+        desc: "Every page points canonical tag to fone-doctors.vercel.app staging instead of production domain.",
+        fix: "In nuxt.config.ts, update NUXT_PUBLIC_SITE_URL to point to https://fonedoctors.co.uk.",
+        priority: "critical"
+      },
+      {
+        id: "G-02",
+        category: "Technical",
+        title: "Broken Telephone Link Component",
+        desc: "Contact page telephone link href resolves as tel:[object Object] instead of a static phone string.",
+        fix: "Update Nuxt contact component variable binding to static string href='tel:+442074039111'.",
+        priority: "critical"
+      },
+      {
+        id: "G-03",
+        category: "Technical",
+        title: "Broken Support Email Link Component",
+        desc: "Contact page support email link href resolves as mailto:[object Object] instead of static email string.",
+        fix: "Update Nuxt support email variable binding to support@fonedoctors.co.uk.",
+        priority: "critical"
+      },
+      {
+        id: "G-04",
+        category: "Technical",
+        title: "Sitemap Combinatoric Crawl Waste",
+        desc: "Sitemap generates over 137,000 URLs by multiplying every repair model by all local area names.",
+        fix: "Configure Nuxt sitemap module to exclude model x location permutational index queries.",
+        priority: "high"
+      },
+      {
+        id: "G-05",
+        category: "Technical",
+        title: "Blank robots.txt Directives",
+        desc: "Current robots.txt has blank Disallow rules, exposing cart pages and admin logins to search crawlers.",
+        fix: "Inject Disallow rules for /login, /panel, /cart, /forgot-password, and link to sitemap.xml in robots.txt.",
+        priority: "high"
+      },
+      {
+        id: "G-06",
+        category: "Technical",
+        title: "Staging Domain Schema Leakage",
+        desc: "JSON-LD schema points business and logo URLs to staging domain vercel.app.",
+        fix: "Update Nuxt global schema attributes to reference production site domain.",
+        priority: "critical"
+      },
+      {
+        id: "G-07",
+        category: "On-Page",
+        title: "Missing Alt Text on Asset Images",
+        desc: "Multiple background elements and repair photos lack descriptive alternative attributes.",
+        fix: "Crawl assets and write descriptive alt='Technician replacing cracked iPhone screen at London Bridge storefront' values.",
+        priority: "high"
+      },
+      {
+        id: "G-08",
+        category: "Technical",
+        title: "SPA Loading Screen Spinner Delay",
+        desc: "Initial visual load displays a spinner, delaying visual content indexing for search engines.",
+        fix: "Generate static page pre-rendering (SSG / nuxt generate) for location and service paths.",
+        priority: "high"
+      },
+      {
+        id: "G-09",
+        category: "Technical",
+        title: "Missing LocalBusiness Schema",
+        desc: "Clinic subpages lack LocalBusiness JSON-LD markup, blocking local Map Pack visibility.",
+        fix: "Add custom LocalBusiness JSON-LD script blocks to all clinic landing pages.",
+        priority: "critical"
+      },
+      {
+        id: "G-10",
+        category: "On-Page",
+        title: "Missing Organization Schema",
+        desc: "Prevents search engines from matching Fone Doctors brand profiles, ratings, and social tags.",
+        fix: "Add Organization JSON-LD script block on the homepage linking Trustpilot review widgets.",
+        priority: "critical"
+      },
+      {
+        id: "G-11",
+        category: "Technical",
+        title: "Missing Breadcrumb Schema",
+        desc: "Google search displays raw URLs instead of clean navigational breadcrumb hierarchies.",
+        fix: "Add BreadcrumbList JSON-LD schema blocks to all services and locations subpages.",
+        priority: "high"
+      },
+      {
+        id: "G-12",
+        category: "On-Page",
+        title: "Heading Hierarchy Violations",
+        desc: "Subpages have multiple H1 elements or hidden H1 tags, confusing search crawlers.",
+        fix: "Ensure exactly one H1 exists per page containing target location and service keywords.",
+        priority: "high"
+      },
+      {
+        id: "G-13",
+        category: "Technical",
+        title: "Indexed Staging Domain",
+        desc: "Vercel staging domain has no blocks, creating duplicate content issues on Google.",
+        fix: "Add x-robots-tag: noindex, nofollow header responses to all staging domain assets.",
+        priority: "critical"
+      },
+      {
+        id: "G-14",
+        category: "On-Page",
+        title: "Inconsistent Business NAP Details",
+        desc: "Addresses on about us, locations, and footers slightly vary, hurting local trust.",
+        fix: "Standardize '8 London Bridge Walk, London, SE1 2SX' globally to match GBP details.",
+        priority: "high"
+      },
+      {
+        id: "G-15",
+        category: "On-Page",
+        title: "Missing Open Graph Meta Tags",
+        desc: "Social media sharing links show blank layout blocks instead of high-conversion previews.",
+        fix: "Inject og:title, og:description, and og:image tags pointing to branded absolute image assets.",
+        priority: "high"
+      },
+      {
+        id: "G-16",
+        category: "Technical",
+        title: "Viewport Mobile Click Targets",
+        desc: "Close touch elements on mobile lead to accidental misclicks, increasing mobile bounce rate.",
+        fix: "Ensure all buttons and text links have a minimum clickable area of 48px x 48px.",
+        priority: "medium"
+      },
+      {
+        id: "G-17",
+        category: "Technical",
+        title: "Render-Blocking Custom Fonts",
+        desc: "Google Fonts and FontAwesome script imports load synchronously, delaying page render.",
+        fix: "Add rel='preload' or rel='preconnect' attributes to fonts and defer script loadings.",
+        priority: "medium"
+      },
+      {
+        id: "G-18",
+        category: "Technical",
+        title: "Missing HTML Language Attribute",
+        desc: "Wrapper lacks regional code, causing wrong search results placement in other countries.",
+        fix: "Update root HTML tag to include explicit lang='en-GB' attribute.",
+        priority: "low"
+      },
+      {
+        id: "G-19",
+        category: "Technical",
+        title: "Lack of Custom Redirect 404 Page",
+        desc: "Accessing dead URLs loads a blank white page, causing immediate user exit.",
+        fix: "Build a helpful custom 404 page directing users to top services and pricing models.",
+        priority: "medium"
+      },
+      {
+        id: "G-20",
+        category: "Technical",
+        title: "Lack of Self-Referencing Canonicals",
+        desc: "Duplicate tracking tags (e.g. from UTM campaigns) generate duplicate indexing issues.",
+        fix: "Ensure Nuxt dynamically injects self-referring canonical link tags on all page routes.",
+        priority: "high"
+      },
+      {
+        id: "G-21",
+        category: "On-Page",
+        title: "Low Text-to-HTML Ratio",
+        desc: "Thin content pages are deemed low-quality by Google's helpful content systems.",
+        fix: "Re-write thin pages to provide minimum 800+ words of comprehensive advice.",
+        priority: "high"
+      },
+      {
+        id: "G-22",
+        category: "Technical",
+        title: "Missing Security Headers",
+        desc: "Lacks basic browser headers, increasing susceptibility to clickjacking or asset injection.",
+        fix: "Enable HSTS, X-Frame-Options, X-Content-Type-Options via server configuration.",
+        priority: "high"
+      },
+      {
+        id: "G-23",
+        category: "Technical",
+        title: "Missing Favicon Package",
+        desc: "Default browser tabs show generic icon grids, reducing brand recognition.",
+        fix: "Upload favicon.ico package mapping sizes for Apple touch and Android manifests.",
+        priority: "low"
+      },
+      {
+        id: "G-24",
+        category: "Technical",
+        title: "Uncompressed Assets (Gzip/Brotli)",
+        desc: "Heavy page payloads lead to slow loading speeds on mobile data networks.",
+        fix: "Enable Brotli and Gzip compression on Vercel deployment configurations.",
+        priority: "high"
+      },
+      {
+        id: "G-25",
+        category: "Technical",
+        title: "Unminified Bundle Assets",
+        desc: "Whitespace and comments remain in CSS and JS chunks, increasing download times.",
+        fix: "Verify Nuxt compiler options minify production assets automatically during build.",
+        priority: "high"
+      },
+      {
+        id: "G-26",
+        category: "Technical",
+        title: "Google Search Console Verification",
+        desc: "No GSC verification is present, preventing indexing status monitoring.",
+        fix: "Verify domain ownership via DNS TXT records and submit primary sitemap.xml.",
+        priority: "critical"
+      },
+      {
+        id: "G-27",
+        category: "Technical",
+        title: "Bing Webmaster Tools Exclusion",
+        desc: "Misses search traffic from Bing, Yahoo, and Microsoft search portals.",
+        fix: "Authenticate domain on Bing Webmaster Tools by syncing Google Search Console data.",
+        priority: "medium"
+      },
+      {
+        id: "G-28",
+        category: "On-Page",
+        title: "Poor Text Color Accessibility Contrast",
+        desc: "Light gray fonts on light gray widgets trigger Google Lighthouse accessibility warnings.",
+        fix: "Increase text contrast to a minimum ratio of 4.5:1 using dark slate / black.",
+        priority: "high"
+      },
+      {
+        id: "G-29",
+        category: "On-Page",
+        title: "Footer Broken Placeholder Links",
+        desc: "Redirect links to social media remain unconfigured, appearing spammy to crawlers.",
+        fix: "Link social media icons to valid Fone Doctors profiles or remove placeholder icons.",
+        priority: "medium"
+      },
+      {
+        id: "G-30",
+        category: "Technical",
+        title: "Non-Critical Image Loading",
+        desc: "Below-the-fold images block main content loading, harming First Contentful Paint.",
+        fix: "Inject loading='lazy' attributes on all below-the-fold background/service assets.",
+        priority: "high"
+      },
+      {
+        id: "G-31",
+        category: "Technical",
+        title: "Broken HTTP to HTTPS redirection",
+        desc: "Users accessing plain http domain receive connection insecure alerts on some networks.",
+        fix: "Add strict redirect rewrite rules forcing HTTPS traffic globally.",
+        priority: "critical"
+      },
+      {
+        id: "G-32",
+        category: "Technical",
+        title: "Canonical vs Non-Canonical URL Consistency",
+        desc: "Mixing trailing slash URLs and non-trailing slash URLs creates duplicate indexing states.",
+        fix: "Enforce strict trailing slash rule in Nuxt router options and matching middleware redirections.",
+        priority: "high"
+      },
+      {
+        id: "G-33",
+        category: "On-Page",
+        title: "XML Sitemap Indexation in Search Console",
+        desc: "Only submitting the main sitemap can delay the discovery of nested service and location pages.",
+        fix: "Submit all sub-sitemaps (locations-sitemap.xml, services-sitemap.xml) directly in Search Console.",
+        priority: "critical"
+      },
+      {
+        id: "G-34",
+        category: "Technical",
+        title: "Schema Markup Validation & Rich Snippet Testing",
+        desc: "Invalid JSON syntax inside schemas blocks Google from rendering stars and reviews in search.",
+        fix: "Verify all output schemas through the Schema.org Validator and fix nested quotes or trailing commas.",
+        priority: "high"
+      },
+      {
+        id: "G-35",
+        category: "Technical",
+        title: "CSS & JS Asset Delivery via CDN",
+        desc: "High Time to First Byte (TTFB) in regions further from the primary server location.",
+        fix: "Configure static assets to serve via Vercel Edge CDN with aggressive cache validation tags.",
+        priority: "medium"
+      },
+      {
+        id: "G-36",
+        category: "Technical",
+        title: "Browser Caching Directives",
+        desc: "Recurring visitors download heavy logo, icon, and font assets on every single page load.",
+        fix: "Add custom Cache-Control headers (max-age=31536000, immutable) on all static assets in nuxt.config.ts.",
+        priority: "high"
+      },
+      {
+        id: "G-37",
+        category: "Technical",
+        title: "Custom Error Logs Monitoring",
+        desc: "Uncaught frontend errors and crash states block crawlers silently without notifying the team.",
+        fix: "Integrate Sentry or custom error logger tracking tool to capture production crash events in Nuxt.",
+        priority: "high"
+      },
+      {
+        id: "G-38",
+        category: "Technical",
+        title: "Semantic HTML5 Elements",
+        desc: "Google crawler cannot distinguish sidebars from main content when using generic div wrappers.",
+        fix: "Refactor main Nuxt layout structure to use semantic tag wrappers (<main>, <article>, <header>).",
+        priority: "medium"
+      },
+      {
+        id: "G-39",
+        category: "Technical",
+        title: "Broken Internal Links & Redirects Audit",
+        desc: "Page deletions or URL updates leave broken links inside body text, creating a bad user path.",
+        fix: "Run site-wide crawler checks using Screaming Frog and clean up all internal 404 links and 301 loops.",
+        priority: "high"
+      },
+      {
+        id: "G-40",
+        category: "On-Page",
+        title: "Cookie Banner & GDPR Compliance",
+        desc: "Aggressive cookie block scripts can prevent search bot crawls or break layout rendering.",
+        fix: "Implement a lightweight, GDPR-compliant cookie consent banner that ignores and doesn't block crawler bots.",
+        priority: "high"
+      }
+    ];
+
+    // 41 PAGE-BY-PAGE AUDITS
+    const AUDIT_DATA = [
+      // Homepage
+      {
+        id: "H-01",
+        category: "homepage",
+        path: "/",
+        title: "Phone & iPhone Repair Central London | Same Day — Fone Doctors",
+        desc: "Expert phone, iPhone & laptop repair at London Bridge. Screen from £49, battery from £39. Walk-in welcome. 2,700+ 5★ Trustpilot. Same-day service.",
+        h1: "Expert Phone & Laptop Repair in Central London | Same-Day Service",
+        structure: "H2: Our Repair Services, H2: Why Choose Fone Doctors, H2: Same-Day Booking, H2: Local Review Ratings, H2: Frequently Asked Questions",
+        kws: "phone repair london (60.5K/mo), iphone repair london (8.1K/mo), screen repair london (8.1K/mo), phone repair near me",
+        wc: "1,500 - 2,000 words",
+        schema: "Organization, WebSite, LocalBusiness, FAQPage",
+        links: "Link to 10 service subpages, 13 location subpages, contact and warranty pages.",
+        alt: "alt='Fone Doctors logo', alt='Cracked screen replacement slider comparison', alt='London Bridge Walk storefront clinic'",
+        eeat: "Integrate Trustpilot review widgets showing 2,700+ reviews. Detail 50,000+ completed repairs. Visualise booking buttons."
+      },
+      {
+        id: "H-02",
+        category: "homepage",
+        path: "/ (Heading Fixes)",
+        title: "Resolve Multiple H1 Tags & Typo Spacings",
+        desc: "Found duplicate H1 tags: 'fone doctors' logo and 'Phone Repairs Across the UKNo Sketchy...' text. Also found missing spaces: 'UKNo' and 'RepairsAcross', and empty H2/H3 elements.",
+        h1: "Consolidate to 1 H1. Remove text spacing errors in H1 ('UKNo') and H2 ('RepairsAcross'). Clean empty H2/H3 tags.",
+        structure: "H1: Expert Phone & Laptop Repair in Central London | Same-Day Service (Consolidated), H2: Start Your Repair Now!, H2: Recently repaired, H2: Why People Trust Fone Doctors, H2: What's Broken?, H2: How Would You Like To Repair, H2: Repair Prices, H2: Save Your Device, Save The Planet!, H2: Professional Phone Repairs Across The UK, H2: So, Where Are We Located?, H2: Contact Us, H2: Phone Repair Questions Answered Honestly",
+        kws: "Heading hierarchy, duplicate H1 fix, text formatting, empty header clean",
+        wc: "N/A",
+        schema: "None",
+        links: "N/A",
+        alt: "N/A",
+        eeat: "Fixing heading structure prevents search crawlers from getting confused about the primary keywords and text content."
+      },
+      {
+        id: "H-03",
+        category: "homepage",
+        path: "/ (Schema Fixes)",
+        title: "Staging Schema Domain Leak & Missing Schemas",
+        desc: "Organization schema references fone-doctors.vercel.app instead of canonical domain. Missing LocalBusiness, FAQPage, WebSite, and Review/AggregateRating schemas.",
+        h1: "N/A",
+        structure: "JSON-LD structured data block integration",
+        kws: "Structured data, LocalBusiness schema, FAQPage schema, AggregateRating schema",
+        wc: "N/A",
+        schema: "Organization, LocalBusiness, FAQPage, WebSite, AggregateRating",
+        links: "N/A",
+        alt: "N/A",
+        eeat: "Update Organization schema URL & logo fields. Embed LocalBusiness (SE1 NAP), FAQPage, and AggregateRating linked to 2,700+ Trustpilot ratings."
+      },
+      {
+        id: "H-04",
+        category: "homepage",
+        path: "/ (New Section)",
+        title: "Interactive Repair Cost Estimator / Quick Quote Widget",
+        desc: "Add an interactive dropdown form where users select their device brand, model, and issue to instantly see the screen, battery, or port replacement cost.",
+        h1: "N/A",
+        structure: "Interactive JavaScript/HTML cost calculator block",
+        kws: "CRO, bounce rate reduction, device pricing widget",
+        wc: "+250 words",
+        schema: "Product, Offer (embedded price metadata)",
+        links: "Links to all 10 service subpages dynamically",
+        alt: "alt='Interactive pricing calculator UI'",
+        eeat: "Highly engaging component that reduces user friction and drives immediate booking conversions."
+      },
+      {
+        id: "H-05",
+        category: "homepage",
+        path: "/ (New Section)",
+        title: "Trust & Safety Certification Badge Row",
+        desc: "Add a prominent visual row displaying certified trust logos: Apple Independent Repair Provider status, ESD Safe Workspace, GDPR Compliant, 100% Data Safe.",
+        h1: "N/A",
+        structure: "Flexbox badge alignment grid",
+        kws: "E-E-A-T trust signals, safety certification",
+        wc: "+150 words",
+        schema: "None",
+        links: "Link to warranty policy page",
+        alt: "alt='Apple IRP certified partner badge', alt='ESD Safe workspace logo'",
+        eeat: "Validates technical expertise and hardware quality. Reassures users about data privacy and warranty coverage."
+      },
+      {
+        id: "H-06",
+        category: "homepage",
+        path: "/ (New Section)",
+        title: "Before & After Interactive Screen Repair Gallery",
+        desc: "Add an interactive slider component showing real photos of shattered screen devices compared with clean, replaced screens after repair.",
+        h1: "N/A",
+        structure: "Split-slider comparison overlay block",
+        kws: "Shattered screen comparison, repair quality gallery",
+        wc: "+100 words",
+        schema: "ImageObject",
+        links: "Link to screen repair service page",
+        alt: "alt='Cracked phone screen glass before and after replacement slider'",
+        eeat: "Visual proof of repair quality. Increases dwell time on page and builds strong conversion confidence."
+      },
+      {
+        id: "H-07",
+        category: "homepage",
+        path: "/ (New Section)",
+        title: "Corporate & B2B Fleet Repair Program Portal",
+        desc: "Add a section highlighting corporate account benefits: employee repair discounts, monthly invoicing, and priority office pickup/delivery in London zones.",
+        h1: "N/A",
+        structure: "B2B contact CTA & corporate benefit grid",
+        kws: "b2b device repair london, corporate phone repair",
+        wc: "+300 words",
+        schema: "Service",
+        links: "Link to booking / contact page",
+        alt: "alt='Corporate office worker handing over MacBook for service'",
+        eeat: "Capitalizes on high-value business clients from surrounding London Bridge, Canary Wharf, and Liverpool Street corporate clusters."
+      },
+
+      // Services (11 items)
+      {
+        id: "S-00",
+        category: "services",
+        path: "/services/",
+        title: "Device Repair Services in London | Fone Doctors",
+        desc: "Professional mobile phone, tablet, laptop, and MacBook repairs in London Bridge. Same-day walk-in service and secure mail-in repairs.",
+        h1: "Professional Device Repair Services in London",
+        structure: "H2: Mobile Phone Repairs, H2: Tablet & iPad Repairs, H2: MacBook & Laptop Repairs, H2: Data Recovery Solutions",
+        kws: "phone repair services london, laptop repair services, computer repair london",
+        wc: "500 words",
+        schema: "CollectionPage, BreadcrumbList",
+        links: "Link directly to all 10 service subpages and location clinics.",
+        alt: "Alt tags for categories: iPhone repairs, screen replacements, battery services.",
+        eeat: "Display lifetime warranty badges and no fix, no fee commitment."
+      },
+      {
+        id: "S-01",
+        category: "services",
+        path: "/services/phone-repair-london/",
+        title: "Same-Day Mobile Phone Repair London | Fone Doctors",
+        desc: "Expert mobile phone repairs in Central London. Same-day fixes for iPhone, Samsung, Pixel & more. Cracked screen repair, battery replacements. Walk-in SE1.",
+        h1: "Same-Day Mobile Phone Repair in Central London",
+        structure: "H2: iPhone, Samsung & Pixel Repairs, H2: Screen, Battery & Port Fixes, H2: No Fix No Fee Guarantee, H2: Repair Prices Grid",
+        kws: "phone repair london (60.5K/mo), mobile phone repair london, phone repair near me",
+        wc: "1,500 words",
+        schema: "Service, FAQPage",
+        links: "Link to screen repair, battery replacement, locations, and booking widget.",
+        alt: "alt='Mobile phone screen replacement at Fone Doctors', alt='Samsung Galaxy charging port fix'",
+        eeat: "Link to Trustpilot ratings. State lifetime warranty on all phone parts."
+      },
+      {
+        id: "S-02",
+        category: "services",
+        path: "/services/screen-repair-london/",
+        title: "Phone Screen Repair & Replacement London | Cracked Screen Fixed",
+        desc: "Express cracked screen replacement in London Bridge. Same-day screen repair for Apple iPhone, Samsung Galaxy, and Google Pixel. Walk-in clinic, fixed in 30 mins.",
+        h1: "Express Phone Screen Repair & Replacement in London",
+        structure: "H2: Cracked Screen Replacement Services, H2: iPhone & Samsung Screen Repair, H2: Waiting Room - Replaced in 30 Mins",
+        kws: "screen repair london (8.1K/mo), cracked screen repair london, iphone screen repair london",
+        wc: "1,200 words",
+        schema: "Service, Product (Price ranges)",
+        links: "Link to phone repair, location subpages, and warranty policy.",
+        alt: "alt='Before and after phone screen replacement comparison'",
+        eeat: "Show Trustpilot reviews mentioning 'screen replacement' or 'fast fix'."
+      },
+      {
+        id: "S-03",
+        category: "services",
+        path: "/services/battery-replacement-london/",
+        title: "Same-Day Phone Battery Replacement London | Fone Doctors",
+        desc: "Is your phone draining fast? Get express phone battery replacement in Central London. Premium replacement batteries for iPhone and Samsung. Done in 30 mins.",
+        h1: "Phone Battery Replacement in London Bridge (30-Min Service)",
+        structure: "H2: iPhone & Samsung Battery Replacement, H2: Signs Your Battery Needs Swapping, H2: Diagnostic battery capacity tests",
+        kws: "battery replacement london (4.4K/mo), phone battery replacement, battery replacement near me",
+        wc: "1,200 words",
+        schema: "Service",
+        links: "Link to phone repair, pricing grid, and book-repair page.",
+        alt: "alt='Technician installing brand new lithium ion phone battery'",
+        eeat: "Outline safe battery disposal protocols and eco-friendly commitments."
+      },
+      {
+        id: "S-04",
+        category: "services",
+        path: "/services/water-damage-repair-london/",
+        title: "Emergency Phone Water Damage Repair London | Fone Doctors",
+        desc: "Dropped phone in water? Emergency water damage recovery and chemical clean service in Central London. Walk-in diagnostics for wet phones. No fix, no fee.",
+        h1: "Emergency Phone Water Damage Repair in London Bridge",
+        structure: "H2: What to Do If Your Phone Falls in Water, H2: Diagnostic Chemical Clean Process, H2: No Fix No Fee Water Repairs",
+        kws: "water damage repair london (2.9K/mo), water damaged phone, phone dropped in water london",
+        wc: "1,200 words",
+        schema: "Service",
+        links: "Link to phone repair, contact page, and locations.",
+        alt: "alt='Phone water damage chemical cleaning bath process'",
+        eeat: "Reinforce 'no fix, no fee' policy on liquid damage diagnosis."
+      },
+      {
+        id: "S-05",
+        category: "services",
+        path: "/services/charging-port-repair-london/",
+        title: "Phone Charging Port Repair & Replacement London | Fone Doctors",
+        desc: "Phone not charging or loose connection? Express charging port replacement in London Bridge. USB-C and Lightning port repair for iPhone and Android. same-day service.",
+        h1: "Phone Charging Port Repair & Replacement in London",
+        structure: "H2: Phone Not Charging? Charging Port Fixes, H2: iPhone & USB-C Port Replacement, H2: Express 30-Minute Turnaround",
+        kws: "charging port repair london (1.3K/mo), phone not charging repair london",
+        wc: "1,000 words",
+        schema: "Service",
+        links: "Link to screen repair, battery replacement, and contact page.",
+        alt: "alt='Technician cleaning pocket lint out of mobile charging port'",
+        eeat: "Lifetime warranty on all replacement port components."
+      },
+      {
+        id: "S-06",
+        category: "services",
+        path: "/services/camera-repair-london/",
+        title: "Mobile Phone Camera & Lens Glass Repair London | Fone Doctors",
+        desc: "Cracked phone camera glass or blurry photos? Express rear camera lens replacement and sensor repair in Central London. Same-day walk-in clinic.",
+        h1: "Same-Day Phone Camera & Lens Repair in London",
+        structure: "H2: Broken Phone Camera Glass Replacement, H2: Blurry Focus and Sensor Fixes, H2: Front and Rear Camera Replacements",
+        kws: "phone camera repair london (880/mo), iphone camera repair london",
+        wc: "1,000 words",
+        schema: "Service",
+        links: "Link to screen repair, pricing, and book-repair page.",
+        alt: "alt='Replacing cracked glass cover on phone camera'",
+        eeat: "Stress use of high-quality alignment calibration tools."
+      },
+      {
+        id: "S-07",
+        category: "services",
+        path: "/services/tablet-repair-london/",
+        title: "Tablet & iPad Screen Repair London Bridge | Fone Doctors",
+        desc: "Professional iPad and tablet repair services in Central London. Same-day iPad screen replacement, battery upgrades, and charging port fixes. Bulk fleet repairs.",
+        h1: "Expert Tablet & iPad Repair in Central London Bridge",
+        structure: "H2: iPad Screen Replacement Services, H2: Samsung Galaxy Tab Repairs, H2: Charging Port & Battery Swaps",
+        kws: "tablet repair london (2.9K/mo), ipad repair london, samsung tablet repair london",
+        wc: "1,200 words",
+        schema: "Service",
+        links: "Link to sitemap locations, brands index, and reviews.",
+        alt: "alt='iPad screen replacement repair at London BridgeWalk'",
+        eeat: "Highlight years of experience working with corporate fleet iPad programs."
+      },
+      {
+        id: "S-08",
+        category: "services",
+        path: "/services/macbook-repair-london/",
+        title: "Apple MacBook Repair London | MacBook Pro & Air Screen Fixes",
+        desc: "Premium MacBook repairs in London Bridge SE1. Screen replacement, keyboard fixes, liquid damage cleanup, and battery replacements. Certified Apple specialists.",
+        h1: "Professional MacBook Pro & MacBook Air Repair London",
+        structure: "H2: MacBook Screen Replacement Costs, H2: Keyboard and Trackpad Fixes, H2: Liquid Damage Diagnostics",
+        kws: "macbook repair london (1.9K/mo), macbook pro repair london, macbook battery replacement london",
+        wc: "1,200 words",
+        schema: "Service",
+        links: "Link to laptop repair, brand pages, and price lists.",
+        alt: "alt='Replacing key cap on MacBook Pro laptop keyboard'",
+        eeat: "Technician certification details for Apple products."
+      },
+      {
+        id: "S-09",
+        category: "services",
+        path: "/services/laptop-repair-london/",
+        title: "Windows Laptop Repair London | Dell, HP, Lenovo Screens",
+        desc: "Expert computer and laptop repairs in Central London. Same-day service for HP, Dell, Lenovo, ASUS. Screen replacement, battery swaps, SSD speed upgrades.",
+        h1: "Express Windows Laptop Repair in Central London",
+        structure: "H2: HP, Dell, Lenovo & Asus Repairs, H2: Laptop Screen Replacement Costs, H2: Keyboard, Hinge & HHD Upgrades",
+        kws: "laptop repair london (4.4K/mo), laptop screen repair london, laptop repair central london",
+        wc: "1,200 words",
+        schema: "Service",
+        links: "Link to MacBook repair, pricing, and locations.",
+        alt: "alt='Replacing broken LCD panel inside windows laptop hinge casing'",
+        eeat: "State Fone Doctors' 50,000+ completed computer/device repairs."
+      },
+      {
+        id: "S-10",
+        category: "services",
+        path: "/services/data-recovery-london/",
+        title: "Hard Drive & Phone Data Recovery London | Fone Doctors",
+        desc: "Lost your files? Professional photo, file, and database recovery from failed hard drives, crashed SSDs, and dead phones. Strict GDPR privacy guidelines.",
+        h1: "Hard Drive & Phone Data Recovery in London SE1",
+        structure: "H2: Phone Photos and File Extraction, H2: Hard Drive & SSD Failure Recovery, H2: No Recovery No Fee Guarantee",
+        kws: "data recovery london (1.9K/mo), phone data recovery london, photo recovery service",
+        wc: "1,200 words",
+        schema: "Service",
+        links: "Link to services index, contact page, and FAQ page.",
+        alt: "alt='Technician extracting flash storage chip from damaged motherboard'",
+        eeat: "Strict customer data privacy policies (GDPR compliance)."
+      },
+
+      // Brands (6 items)
+      {
+        id: "B-00",
+        category: "brands",
+        path: "/brands/",
+        title: "Authorized Brand Device Repairs London | Fone Doctors",
+        desc: "Find repair catalogs mapped by brand and device model. iPhone, Samsung Galaxy, Google Pixel, iPad, and MacBook repairs in London Bridge SE1.",
+        h1: "Repairs by Device Brand & Model",
+        structure: "H2: iPhone and Apple Repair Programs, H2: Samsung Galaxy Repair Hub, H2: Google Pixel Repair Hub",
+        kws: "phone repair brands, phone repair catalog london",
+        wc: "500 words",
+        schema: "CollectionPage",
+        links: "Link to all brand pages and sitemap.",
+        alt: "Alt tags for brand logs.",
+        eeat: "Use of high-grade components on all brand replacements."
+      },
+      {
+        id: "B-01",
+        category: "brands",
+        path: "/brands/iphone-repair-london/",
+        title: "iPhone Repair Central London | Same-Day Screen Fixes",
+        desc: "Professional iPhone repair at London Bridge Walk. Express screen glass replacement, battery health swaps, charging port repairs. All models (6 to 17 Pro).",
+        h1: "Same-Day iPhone Repair in Central London (London Bridge)",
+        structure: "H2: iPhone Screen Replacement Costs, H2: iPhone Battery & Charging Port Repair, H2: Wait in-store: Fixed in 30 Mins",
+        kws: "iphone repair london (8.1K/mo), iphone screen repair london (4.4K/mo), iphone battery replacement london",
+        wc: "1,500 words",
+        schema: "Brand, CollectionPage",
+        links: "Link to screen repair, battery replacement, London Bridge location, and pricing.",
+        alt: "alt='iPhone screen glass replacement service close up'",
+        eeat: "Highlight lifetime warranty on all Apple screen parts."
+      },
+      {
+        id: "B-02",
+        category: "brands",
+        path: "/brands/samsung-repair-london/",
+        title: "Samsung Galaxy Phone Repair London | Same-Day Service",
+        desc: "Samsung Galaxy screen and battery replacements in London Bridge. Repairs for Galaxy S, Note, A, and Fold series. Fast walk-in turnaround, premium parts.",
+        h1: "Samsung Galaxy Phone Repair in London Bridge",
+        structure: "H2: Samsung Galaxy S & A Screen Replacement, H2: Charging Port & Battery Repairs, H2: Back Glass Replacement Costs",
+        kws: "samsung repair london (3.6K/mo), samsung screen repair london, samsung galaxy repair london",
+        wc: "1,400 words",
+        schema: "Brand, CollectionPage",
+        links: "Link to phone repair, Canary Wharf location, and book-repair page.",
+        alt: "alt='Replacing back cover on Samsung Galaxy S24 phone'",
+        eeat: "Verify technicians possess proper ESD safety equipment."
+      },
+      {
+        id: "B-03",
+        category: "brands",
+        path: "/brands/google-pixel-repair-london/",
+        title: "Google Pixel Phone Repair London Bridge | Same-Day",
+        desc: "Google Pixel screen repair and battery replacement in Central London. Walk-in clinic for Pixel 7, 8, and 9 Pro models. 30-min express fix, lifetime warranty.",
+        h1: "Google Pixel Phone Repair in Central London Bridge",
+        structure: "H2: Google Pixel Screen Replacement Costs, H2: Pixel Battery & Camera Lens Repair, H2: Express Walk-In Clinic",
+        kws: "google pixel repair london (880/mo), pixel screen repair london",
+        wc: "1,100 words",
+        schema: "Brand",
+        links: "Link to phone repair, Liverpool Street location, and contact page.",
+        alt: "alt='Google Pixel screen replacement alignment check'",
+        eeat: "Reiterate 'no fix, no fee' policy on Google Pixel hardware diagnostics."
+      },
+      {
+        id: "B-04",
+        category: "brands",
+        path: "/brands/ipad-repair-london/",
+        title: "Apple iPad & Tablet Screen Repair London | Fone Doctors",
+        desc: "Cracked iPad screen glass? Professional iPad Pro, Air, and Mini screen replacements in Central London Bridge. Express battery & charging port fixes.",
+        h1: "iPad Screen Replacement & Battery Repair London",
+        structure: "H2: iPad Glass Screen Replacement, H2: iPad Battery & Charging Port Repairs, H2: Student Discounts Available",
+        kws: "ipad repair london (2.9K/mo), ipad screen repair london, ipad battery replacement london",
+        wc: "1,200 words",
+        schema: "Brand, CollectionPage",
+        links: "Link to tablet repair, pricing, and locations.",
+        alt: "alt='iPad Pro screen assembly glass installation'",
+        eeat: "Lifetime warranty on all iPad digitizers and LCD assemblies."
+      },
+      {
+        id: "B-05",
+        category: "brands",
+        path: "/brands/macbook-repair-london/",
+        title: "Apple MacBook Pro & Air Repair London Bridge | Fone Doctors",
+        desc: "Express MacBook repair services in London SE1. Cracks, keyboard errors, charging failures, and data retrieval. Certified technicians, fast turnaround.",
+        h1: "MacBook Pro & MacBook Air Repair London Bridge SE1",
+        structure: "H2: MacBook Screen Replacement Costs, H2: Liquid Damage Cleaning Service, H2: Keyboard and USB-C port repairs",
+        kws: "macbook repair london (1.9K/mo), macbook pro repair london, macbook battery replacement",
+        wc: "1,200 words",
+        schema: "Brand",
+        links: "Link to MacBook service page, pricing, and contact page.",
+        alt: "alt='MacBook Air battery replacement installation'",
+        eeat: "Certify use of high-grade, calibrated components."
+      },
+
+      // Locations (14 items)
+      {
+        id: "L-00",
+        category: "locations",
+        path: "/locations/",
+        title: "Fone Doctors London Repair Clinics Directory",
+        desc: "Find clinic map and physical storefront coordinates in London Bridge, Waterloo, Canary Wharf, Bishopsgate, and Shoreditch. same-day walk-in service.",
+        h1: "Fone Doctors London Repair Clinics",
+        structure: "H2: Central London Locations, H2: City of London postcodes, H2: Canary Wharf clinic area",
+        kws: "phone repair clinics london, mobile repair shop location",
+        wc: "500 words",
+        schema: "CollectionPage",
+        links: "Link directly to all 13 location subpages.",
+        alt: "Alt tags for location clinic icons.",
+        eeat: "Detail that all clinics share the unified 2,700+ reviews trust profile."
+      },
+      {
+        id: "L-01",
+        category: "locations",
+        path: "/locations/london-bridge/",
+        title: "Phone & iPhone Repair London Bridge | Walk-In Clinic",
+        desc: "Visit Fone Doctors at 8 London Bridge Walk SE1 2SX. Express walk-in iPhone and Samsung repair. Replaced screen & battery in 30 mins. Evand Cycles entrance.",
+        h1: "Phone & iPhone Repair London Bridge Walk-In",
+        structure: "H2: Walk-In Phone Repairs at London Bridge, H2: Walk-In Screen & Battery Replacements, H2: Location & Directions",
+        kws: "phone repair london bridge (1.0K/mo), iphone repair london bridge, phone repair se1",
+        wc: "1,000 words",
+        schema: "LocalBusiness, RepairShop",
+        links: "Link to iPhone repair, screen repair, contact page, and Google Maps direction link.",
+        alt: "alt='Fone Doctors London Bridge Walk storefront above Evans Cycles'",
+        eeat: "Show photos of the physical shop facade (8 London Bridge Walk SE1 2SX). Detail opening hours."
+      },
+      {
+        id: "L-02",
+        category: "locations",
+        path: "/locations/canary-wharf/",
+        title: "Same-Day Phone & Laptop Repair Canary Wharf | Fone Doctors",
+        desc: "Lunchtime corporate device repair in Canary Wharf E14. Walk-in phone screen and laptop repair near Canada Square mall. Fixed in 30 mins while you wait.",
+        h1: "Same-Day Phone & Laptop Repair in Canary Wharf E14",
+        structure: "H2: Express Phone Repairs for Canary Wharf workers, H2: MacBook Screen Replacement in E14, H2: Book Lunchtime repair",
+        kws: "phone repair canary wharf (480/mo), iphone repair e14, phone repair canada square",
+        wc: "900 words",
+        schema: "LocalBusiness",
+        links: "Link to phone repair, laptop repair, and booking forms.",
+        alt: "alt='Canary Wharf office skyscrapers landmark visual'",
+        eeat: "Highlight business billing accounts for local finance firms."
+      },
+      {
+        id: "L-03",
+        category: "locations",
+        path: "/locations/liverpool-street/",
+        title: "Phone & Laptop Repair near Liverpool Street | Fone Doctors",
+        desc: "Express phone, iPhone & laptop repair bishopsgate / Broadgate near Liverpool Street station EC2. fast 30-min battery swaps and cracked screens.",
+        h1: "Phone & Laptop Repair near Liverpool Street Station EC2",
+        structure: "H2: Same Day iPhone Screen replacement City of London, H2: Charging Port & Battery repairs EC2, H2: Office pickups",
+        kws: "phone repair liverpool street (320/mo), phone repair ec2, iphone repair bishopsgate",
+        wc: "850 words",
+        schema: "LocalBusiness",
+        links: "Link to iPhone repair, services index, and contact page.",
+        alt: "alt='Liverpool Street train station entrance landmark'",
+        eeat: "Reiterate fast 30-minute repair speeds for busy City workers."
+      },
+      {
+        id: "L-04",
+        category: "locations",
+        path: "/locations/borough/",
+        title: "Same-Day Phone & Tablet Repair Borough SE1 | Fone Doctors",
+        desc: "Looking for phone repair near Borough Market? Visit our walk-in clinic at London Bridge Walk. Express screen fixes, battery replacements. 5-min walk.",
+        h1: "Phone & Tablet Repair near Borough Market SE1",
+        structure: "H2: Screen Replacement near Borough tube, H2: 5 Minute Walk to London Bridge clinic, H2: Student discount walk-in",
+        kws: "phone repair borough (260/mo), phone repair borough market, iphone repair se1",
+        wc: "800 words",
+        schema: "LocalBusiness",
+        links: "Link to London Bridge location, tablet repair, and student discounts.",
+        alt: "alt='Borough Market food stalls visual'"
+      },
+      {
+        id: "L-05",
+        category: "locations",
+        path: "/locations/bermondsey/",
+        title: "Phone & Screen Repair near Bermondsey SE1 | Fone Doctors",
+        desc: "Fast phone screen repair and battery replacement for Bermondsey residents. Express walk-in at London Bridge Walk clinic. Same-day service, lifetime warranty.",
+        h1: "Same-Day Phone Repair near Bermondsey SE1",
+        structure: "H2: iPhone & Android Repair Bermondsey Road, H2: Express walk-in at London Bridge Walk, H2: Lifetime warranty repairs",
+        kws: "phone repair bermondsey (170/mo), mobile repair se1",
+        wc: "800 words",
+        schema: "LocalBusiness",
+        links: "Link to London Bridge clinic, screen repair, and reviews.",
+        alt: "alt='Bermondsey Street historic brick facades'"
+      },
+      {
+        id: "L-06",
+        category: "locations",
+        path: "/locations/southwark/",
+        title: "Same-Day Phone & iPad Repair Southwark | Fone Doctors",
+        desc: "Phone screen broken? Professional phone & iPad repair near Southwark tube station. 5-min walk to London Bridge storefront. Express battery swaps, walk-in SE1.",
+        h1: "Phone & iPad Repair near Southwark tube station SE1",
+        structure: "H2: Mobile Screen Repairs near Southwark Cathedral, H2: Hinge and LCD fixes near Blackfriars, H2: Direct Walk-In SE1",
+        kws: "phone repair southwark (210/mo), mobile repair southwark se1",
+        wc: "800 words",
+        schema: "LocalBusiness",
+        links: "Link to London Bridge clinic, tablet repair, and sitemap.",
+        alt: "alt='Southwark Cathedral landmark architecture'"
+      },
+      {
+        id: "L-07",
+        category: "locations",
+        path: "/locations/bankside/",
+        title: "Phone & Screen Repair Bankside SE1 | Fone Doctors",
+        desc: "Visitor or resident at Bankside? Express phone repair near Tate Modern and Globe Theatre. Walk-in screen repairs and water damage clean. No fix, no fee.",
+        h1: "Phone Repair near Tate Modern (Bankside SE1)",
+        structure: "H2: Cracked Screen replacement near Globe Theatre, H2: Same-day phone repair bankside, H2: Walk-In directions",
+        kws: "phone repair bankside (70/mo), phone repair tate modern",
+        wc: "800 words",
+        schema: "LocalBusiness",
+        links: "Link to London Bridge location, water damage repair, and pricing.",
+        alt: "alt='Tate Modern gallery chimney landmark'"
+      },
+      {
+        id: "L-08",
+        category: "locations",
+        path: "/locations/waterloo/",
+        title: "Phone & Laptop Repair near Waterloo Station | Fone Doctors",
+        desc: "Commuting through Waterloo? Quick drop-off and collect phone repair near Waterloo Station. 30-min screen replacements at our London Bridge clinic.",
+        h1: "Phone & Laptop Repair near Waterloo Station SE1",
+        structure: "H2: iPhone Screen Replacement Waterloo commuters, H2: Express 30-Minute walk-in at London Bridge, H2: Waterloo pickup slots",
+        kws: "phone repair waterloo (320/mo), phone repair waterloo station, mobile repair se1",
+        wc: "800 words",
+        schema: "LocalBusiness",
+        links: "Link to London Bridge clinic, laptop repair, and booking forms.",
+        alt: "alt='Waterloo Station clock tower landmark'"
+      },
+      {
+        id: "L-09",
+        category: "locations",
+        path: "/locations/shoreditch/",
+        title: "Same-Day Phone & MacBook Repair Shoreditch | Fone Doctors",
+        desc: "Looking for phone or MacBook repair in Shoreditch? Visit our walk-in clinic near Old Street Silicon Roundabout. Express screen fixes, data recovery.",
+        h1: "Phone & MacBook Repair Shoreditch (Old Street EC1)",
+        structure: "H2: Same-Day Screen Repairs for Shoreditch creatives, H2: MacBook Pro Keyboard & Port replacement, H2: Walk-In welcome",
+        kws: "phone repair shoreditch (390/mo), iphone repair old street, iphone repair ec1",
+        wc: "850 words",
+        schema: "LocalBusiness",
+        links: "Link to iPhone repair, MacBook repair, and sitemap.",
+        alt: "alt='Shoreditch street art and graffiti visual'"
+      },
+      {
+        id: "L-10",
+        category: "locations",
+        path: "/locations/aldgate/",
+        title: "Phone & Samsung Repair Aldgate EC3 | Fone Doctors",
+        desc: "Expert mobile phone repairs near Aldgate Station. Express screen replacement, battery health checks, and laptop repairs for EC3 workers and residents.",
+        h1: "Phone & Samsung Repair near Aldgate Station EC3",
+        structure: "H2: iPhone screen replacement Aldgate East, H2: Laptop battery replacement EC3, H2: Same-day walk-in clinic",
+        kws: "phone repair aldgate (210/mo), phone repair ec3",
+        wc: "800 words",
+        schema: "LocalBusiness",
+        links: "Link to Samsung repair, services index, and contact page.",
+        alt: "alt='Aldgate tube station entrance visual'"
+      },
+      {
+        id: "L-11",
+        category: "locations",
+        path: "/locations/moorgate/",
+        title: "Phone & iPhone Repair Moorgate EC2 | Fone Doctors",
+        desc: "Express phone and computer repairs near Moorgate and Bank. Same-day screen replacement, charging port repairs. Register priority corporate B2B billing.",
+        h1: "Phone & iPhone Repair near Moorgate Station EC2",
+        structure: "H2: Screen replacement near Moorgate & Bank, H2: 30-Minute battery swap Moorgate, H2: Business account program",
+        kws: "phone repair moorgate (170/mo), iphone repair ec2",
+        wc: "800 words",
+        schema: "LocalBusiness",
+        links: "Link to iPhone repair, services index, and B2B solutions.",
+        alt: "alt='Moorgate financial office blocks facade'"
+      },
+      {
+        id: "L-12",
+        category: "locations",
+        path: "/locations/tower-hill/",
+        title: "Phone & Laptop Repair near Tower Hill EC3 | Fone Doctors",
+        desc: "Tourist or office worker near Tower Hill? Same-day walk-in phone repairs and laptop screen fixes. Direct tube link to our London Bridge clinic.",
+        h1: "Phone & Laptop Repair near Tower Hill EC3",
+        structure: "H2: Cracked screen replacement near Tower of London, H2: MacBook Pro repair near Wapping, H2: Same-day clinic SE1",
+        kws: "phone repair tower hill (210/mo), phone repair tower bridge, phone repair ec3",
+        wc: "800 words",
+        schema: "LocalBusiness",
+        links: "Link to phone repair, laptop repair, and contact page.",
+        alt: "alt='Tower Bridge London landmark visual'"
+      },
+      {
+        id: "L-13",
+        category: "locations",
+        path: "/locations/canada-square/",
+        title: "Phone & iPad Repair Canada Square E14 | Fone Doctors",
+        desc: "Express device repair at Canada Square, Canary Wharf. Express iPad screen replacement, phone battery swaps, charging ports. Walk-in, fixed in 30 mins.",
+        h1: "Phone & iPad Repair Canada Square (Canary Wharf E14)",
+        structure: "H2: iPad screen replacement Canada Square, H2: Same-day phone repair Canary Wharf, H2: Lunchtime repair booking",
+        kws: "phone repair canada square (90/mo), phone repair canary wharf e14",
+        wc: "800 words",
+        schema: "LocalBusiness",
+        links: "Link to Canary Wharf location, tablet repair, and B2B solutions.",
+        alt: "alt='Canada Square office skyscrapers visual'"
+      },
+
+      // Static / Utility (6 items)
+      {
+        id: "A-01",
+        category: "static",
+        path: "/pricing/",
+        title: "Device Repair Pricing Mapped by Model | Fone Doctors",
+        desc: "Transparent price list for iPhone screen replacement, Samsung Galaxy battery upgrades, iPad repairs, and MacBook fixes in London Bridge Walk.",
+        h1: "Transparent Phone & Laptop Repair Pricing in London",
+        structure: "H2: iPhone repair screen prices, H2: Samsung Galaxy battery prices, H2: MacBook Pro repair quotes",
+        kws: "phone repair price london, cracked screen replacement cost",
+        wc: "800 words",
+        schema: "Table, CollectionPage",
+        links: "Link to services pages, booking pages, and warranty policy.",
+        alt: "alt='Pricing summary grid screenshot'"
+      },
+      {
+        id: "A-02",
+        category: "static",
+        path: "/about/",
+        title: "About Us | London's Leading Repair Clinic | Fone Doctors",
+        desc: "Read our story. Established independent storefront clinic in London Bridge SE1. Over 50,000 devices repaired by certified hardware engineers.",
+        h1: "About Fone Doctors: London's Leading Independent Repair Clinic",
+        structure: "H2: Our Story since establishment, H2: 50,000+ Completed repairs, H2: Certified technicians and genuine parts",
+        kws: "fone doctors about, mobile repair clinic london",
+        wc: "800 words",
+        schema: "AboutPage",
+        links: "Link to reviews page, warranty policy, and contact page.",
+        alt: "alt='Fone Doctors founder team photo outside clinic storefront'"
+      },
+      {
+        id: "A-03",
+        category: "static",
+        path: "/reviews/",
+        title: "Trustpilot Reviews & Testimonials | Fone Doctors London",
+        desc: "Read verified customer reviews for Fone Doctors in London Bridge. 2,700+ reviews and 4.6★ Google Maps rating. Express mobile and computer repairs.",
+        h1: "Client Testimonials & Trustpilot Ratings",
+        structure: "H2: Trustpilot Excellent Rating (2,700+ reviews), H2: Google Maps reviews, H2: What our clients say",
+        kws: "fone doctors reviews, phone repair testimonials",
+        wc: "600 words",
+        schema: "ItemPage, Review (JSON-LD block)",
+        links: "Link to homepage, book-repair, and Google Maps listings.",
+        alt: "alt='Trustpilot excellent score badge display'"
+      },
+      {
+        id: "A-04",
+        category: "static",
+        path: "/warranty/",
+        title: "Lifetime Workmanship & Parts Warranty | Fone Doctors",
+        desc: "Our lifetime warranty on all phone screen and battery replacements. Exclusions, terms, and claims process for peace of mind. Walk-in SE1.",
+        h1: "Our Lifetime Workmanship & Parts Warranty Policy",
+        structure: "H2: What is covered by our lifetime guarantee, H2: Exclusions and physical damage exceptions, H2: Claim submission process",
+        kws: "phone repair warranty london, lifetime warranty device repair",
+        wc: "800 words",
+        schema: "WebPage",
+        links: "Link to about page, pricing, and contact page.",
+        alt: "alt='Warranty gold seal quality check badge'"
+      },
+      {
+        id: "A-05",
+        category: "static",
+        path: "/book-repair/",
+        title: "Book Same-Day Phone & Laptop Repair | Fone Doctors",
+        desc: "Schedule express device repair in Central London. Select model, pick walk-in date & time slot. Confirm booking. GDPR data protection.",
+        h1: "Book Your Same-Day Device Repair Online",
+        structure: "H2: Select your device brand & repair type, H2: Select walk-in date & time slot, H2: Contact details and booking",
+        kws: "book mobile repair london, book device fix",
+        wc: "400 words",
+        schema: "WebPage",
+        links: "Link to pricing, how it works, and Waterloo location.",
+        alt: "alt='Booking calendar scheduler UI interface'"
+      },
+      {
+        id: "A-06",
+        category: "static",
+        path: "/contact/",
+        title: "Contact Fone Doctors London Bridge | Opening Hours & opening times",
+        desc: "Call +44 20 7403 9111 or visit 8 London Bridge Walk SE1 2SX. Clinic hours, location maps, walking directions from London Bridge tube station.",
+        h1: "Get in Touch with Fone Doctors London Bridge",
+        structure: "H2: Our Clinic Address and phone, H2: Opening Hours and Walk-In guide, H2: Send us a support message",
+        kws: "contact fone doctors, phone repair london bridge tel",
+        wc: "600 words",
+        schema: "ContactPage",
+        links: "Link to London Bridge clinic page, sitemap, and Google Maps listing.",
+        alt: "alt='Clinic location directions map visualization'",
+        eeat: "Display active tel and email links. Embed directions from nearby stations."
+      },
+
+      // Blog (3 items)
+      {
+        id: "BL-00",
+        category: "blog",
+        path: "/blog/",
+        title: "Device Troubleshooting Guides & Repair Blog | Fone Doctors",
+        desc: "Articles, how-to guides, and hardware repair cost comparisons in London. iPhone care tips, MacBook battery fixes. Written by chief technician.",
+        h1: "Device Repair Guides & Troubleshooting Blog",
+        structure: "H2: iPhone Repair and Care guides, H2: Laptop & Computer Troubleshooting, H2: Industry screen repair trends",
+        kws: "phone repair blog, device repair guide london",
+        wc: "600 words",
+        schema: "Blog, CollectionPage",
+        links: "Link directly to all published blog posts.",
+        alt: "Alt tags for blog category icons.",
+        eeat: "Highlight author bios showing technical repair experience."
+      },
+      {
+        id: "BL-01",
+        category: "blog",
+        path: "/blog/iphone-repair-london-complete-guide/",
+        title: "iPhone Repair London: 2026 Price & Store Walk-In Guide",
+        desc: "A comprehensive guide to iPhone screen replacements and battery upgrades in London. Independent shops vs Apple Store costs, warranty details.",
+        h1: "iPhone Repair in London: The Complete 2026 Walk-In & Price Guide",
+        structure: "H2: Average iPhone screen replacement prices, H2: Independent shops vs Apple Store, H2: How to choose a London Bridge clinic",
+        kws: "iphone repair london (8.1K/mo), iphone screen repair london cost",
+        wc: "2,000 words",
+        schema: "BlogPosting",
+        links: "Link to iPhone repair brand page, screen repair service, and London Bridge clinic.",
+        alt: "alt='Comparing iPhone screen glass components side by side'",
+        eeat: "Written by Fone Doctors chief technician. Include author bio."
+      },
+      {
+        id: "BL-02",
+        category: "blog",
+        path: "/blog/screen-repair-cost-london-2026/",
+        title: "Phone Screen Repair Cost London: 2026 Price Breakdown",
+        desc: "How much does screen repair cost in London? OEM vs compatible replacements, hidden technician fees, and warranty guidelines. iSmash vs Lovefone.",
+        h1: "How Much Does Phone Screen Repair Cost in London? (2026 Guide)",
+        structure: "H2: Phone Screen Repair price ranges by model, H2: OEM vs compatible replacement screens, H2: Hidden repair shop fees to avoid",
+        kws: "screen repair cost london (3.6K/mo), iphone screen replacement cost",
+        wc: "1,800 words",
+        schema: "BlogPosting",
+        links: "Link to screen repair service, pricing page, and booking funnel.",
+        alt: "alt='Cracked phone screen glass macro details'",
+        eeat: "Provide transparent price charts comparing iSmash and Lovefone."
+      }
+    ];
+
+    // ── STABLE STORAGE KEYS (never change these) ──────────────────────────────
+    const STORAGE_KEY         = "fd_seo_checklist_state";
+    const REMARKS_STORAGE_KEY = "fd_seo_remarks_state";
+    const HISTORY_STORAGE_KEY = "fd_seo_history";
+    // Old versioned keys to migrate data from (if present)
+    const OLD_KEYS_CHECKED = ["fd_seo_checklist_state_v4","fd_seo_checklist_state_v3","fd_seo_checklist_state_v2","fd_seo_checklist_state_v1"];
+    const OLD_KEYS_REMARKS = ["fd_seo_remarks_state_v4","fd_seo_remarks_state_v3","fd_seo_remarks_state_v2","fd_seo_remarks_state_v1"];
+    const OLD_KEYS_HISTORY = ["fd_seo_history_v4","fd_seo_history_v3","fd_seo_history_v2","fd_seo_history_v1"];
+
+    let checkedState = {};
+    let remarksState = {};
+    let historyLog = [];
+
+    // Safe localStorage wrapper (handles private/incognito mode)
+    function lsGet(key) {
+      try { return localStorage.getItem(key); } catch(e) { return null; }
+    }
+    function lsSet(key, val) {
+      try { localStorage.setItem(key, val); } catch(e) { /* storage unavailable */ }
+    }
+
+    // INIT STATE
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderAllTables();
+      renderHistoryLog();
+      calculateProgress();
+    });
+
+    function loadState() {
+      // ── Checked States ──
+      let rawChecked = lsGet(STORAGE_KEY);
+      if (!rawChecked) {
+        // Migrate from old versioned key
+        for (const oldKey of OLD_KEYS_CHECKED) {
+          const old = lsGet(oldKey);
+          if (old) { rawChecked = old; lsSet(STORAGE_KEY, old); lsSet(oldKey, null); break; }
+        }
+      }
+      try { checkedState = rawChecked ? JSON.parse(rawChecked) : {}; } catch(e) { checkedState = {}; }
+
+      // ── Remarks States ──
+      let rawRemarks = lsGet(REMARKS_STORAGE_KEY);
+      if (!rawRemarks) {
+        for (const oldKey of OLD_KEYS_REMARKS) {
+          const old = lsGet(oldKey);
+          if (old) { rawRemarks = old; lsSet(REMARKS_STORAGE_KEY, old); lsSet(oldKey, null); break; }
+        }
+      }
+      try { remarksState = rawRemarks ? JSON.parse(rawRemarks) : {}; } catch(e) { remarksState = {}; }
+
+      // ── History Log ──
+      let rawHistory = lsGet(HISTORY_STORAGE_KEY);
+      if (!rawHistory) {
+        for (const oldKey of OLD_KEYS_HISTORY) {
+          const old = lsGet(oldKey);
+          if (old) { rawHistory = old; lsSet(HISTORY_STORAGE_KEY, old); lsSet(oldKey, null); break; }
+        }
+      }
+      try { historyLog = rawHistory ? JSON.parse(rawHistory) : []; } catch(e) { historyLog = []; }
+    }
+
+    function saveChecklistState() {
+      lsSet(STORAGE_KEY, JSON.stringify(checkedState));
+      calculateProgress();
+    }
+
+    function saveRemarksState() {
+      lsSet(REMARKS_STORAGE_KEY, JSON.stringify(remarksState));
+    }
+
+    function resetChecklist() {
+      if (confirm("Reset all checkboxes, remarks, and change history logs? This cannot be undone.")) {
+        checkedState = {};
+        remarksState = {};
+        historyLog = [];
+
+        lsSet(STORAGE_KEY, JSON.stringify(checkedState));
+        lsSet(REMARKS_STORAGE_KEY, JSON.stringify(remarksState));
+        lsSet(HISTORY_STORAGE_KEY, JSON.stringify(historyLog));
+
+        renderAllTables();
+        renderHistoryLog();
+        calculateProgress();
+        toast("All checklist states have been reset!");
+      }
+    }
+
+    // CALC PROGRESS
+    function calculateProgress() {
+      const totalGlobal = GLOBAL_FIXES.length;
+      const totalPage = AUDIT_DATA.length;
+      const totalItems = totalGlobal + totalPage;
+
+      let checkedCount = 0;
+      GLOBAL_FIXES.forEach(g => {
+        if (checkedState[g.id]) checkedCount++;
+      });
+      AUDIT_DATA.forEach(p => {
+        if (checkedState[p.id]) checkedCount++;
+      });
+
+      const pct = totalItems > 0 ? Math.round((checkedCount / totalItems) * 100) : 0;
+      
+      const fill = document.getElementById('checklist-pct-fill');
+      const lbl = document.getElementById('checklist-pct-lbl');
+      if (fill && lbl) {
+        fill.style.width = pct + '%';
+        lbl.innerText = `${pct}% (${checkedCount} of ${totalItems} Completed)`;
+      }
+    }
+
+    // TOGGLE CHECKBOX
+    function toggleCheck(id, cb, isGlobal = false) {
+      checkedState[id] = cb.checked;
+      saveChecklistState();
+      
+      const row = document.getElementById(`row-${id}`);
+      if (row) {
+        row.classList.toggle('done-row', cb.checked);
+      }
+
+      // History Logging
+      let itemDetails = "";
+      if (isGlobal) {
+        const item = GLOBAL_FIXES.find(g => g.id === id);
+        itemDetails = item ? item.title : id;
+      } else {
+        const item = AUDIT_DATA.find(p => p.id === id);
+        itemDetails = item ? item.path : id;
+      }
+
+      const action = cb.checked ? "Checked Done" : "Unchecked Pending";
+      const details = cb.checked 
+        ? `Marked ${id} (${itemDetails}) as Completed` 
+        : `Marked ${id} (${itemDetails}) as Pending / Needs Work`;
+
+      logHistoryEvent(action, id, details);
+      toast(`Status updated for ${id}`);
+    }
+
+    // UPDATE REMARK
+    function updateRemark(id, value, isGlobal = false) {
+      const oldValue = remarksState[id] || "";
+      if (value.trim() === oldValue.trim()) return;
+
+      remarksState[id] = value;
+      saveRemarksState();
+
+      // History Logging
+      let itemDetails = "";
+      if (isGlobal) {
+        const item = GLOBAL_FIXES.find(g => g.id === id);
+        itemDetails = item ? item.title : id;
+      } else {
+        const item = AUDIT_DATA.find(p => p.id === id);
+        itemDetails = item ? item.path : id;
+      }
+
+      logHistoryEvent(
+        "Remarks Updated", 
+        id, 
+        `Updated remarks to: "${value}" (was: "${oldValue}")`
+      );
+      toast(`Remark saved for ${id}`);
+    }
+
+    // LOG HISTORY EVENT
+    function logHistoryEvent(action, targetId, details) {
+      const newEvent = {
+        timestamp: new Date().toISOString(),
+        id: targetId,
+        action: action,
+        details: details
+      };
+      historyLog.unshift(newEvent);
+      if (historyLog.length > 100) {
+        historyLog = historyLog.slice(0, 100);
+      }
+      lsSet(HISTORY_STORAGE_KEY, JSON.stringify(historyLog));
+      renderHistoryLog();
+    }
+
+    // CATEGORIES DICTIONARY
+    const CATEGORIES = {
+      global: "Global Technical & On-Page Fixes",
+      homepage: "Homepage Optimization",
+      services: "Services Hub & Subpages (/services/)",
+      brands: "Brand Hub & Subpages (/brands/)",
+      locations: "Location Hub & 13 Clinic Pages (/locations/)",
+      static: "Static & Utility Pages",
+      blog: "Blog Index & Pillars (/blog/)",
+      history: "Change History Log"
+    };
+
+    // RENDER ALL TABLES
+    function renderAllTables() {
+      const root = document.getElementById('checklist-sections-root');
+      if (!root) return;
+      root.innerHTML = '';
+
+      Object.entries(CATEGORIES).forEach(([key, title]) => {
+        // We will render history separately
+        if (key === 'history') return;
+
+        const sectionDiv = document.createElement('div');
+        sectionDiv.className = 'section-container';
+        sectionDiv.setAttribute('data-category', key);
+
+        if (key === 'global') {
+          // Render Global Fixes Table (Assigned To removed)
+          sectionDiv.innerHTML = `
+            <div class="section-title">
+              <span>🌐</span> ${title}
+              <span class="section-badge">Technical & On-Page</span>
+            </div>
+            <div class="table-wrap">
+              <table id="tbl-global">
+                <thead>
+                  <tr>
+                    <th class="checkbox-cell" style="width: 60px;">Done</th>
+                    <th style="width: 80px;">ID</th>
+                    <th style="width: 120px;">Category</th>
+                    <th style="width: 250px;">Issue Found</th>
+                    <th style="width: 350px;">Step-by-Step Fix Action Required</th>
+                    <th style="width: 100px;">Priority</th>
+                    <th>Remarks / Progress Notes</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-global"></tbody>
+              </table>
+            </div>
+          `;
+          root.appendChild(sectionDiv);
+
+          const tbody = document.getElementById('tbody-global');
+          GLOBAL_FIXES.forEach(item => {
+            const isDone = checkedState[item.id] || false;
+            const tr = document.createElement('tr');
+            tr.className = 'main-row';
+            tr.id = `row-${item.id}`;
+            if (isDone) tr.className += ' done-row';
+
+            const remarkVal = remarksState[item.id] || '';
+            const priorityBadge = item.priority === 'critical' 
+              ? 'badge-red' 
+              : (item.priority === 'high' ? 'badge-yellow' : 'badge-blue');
+
+            tr.innerHTML = `
+              <td class="checkbox-cell">
+                <input type="checkbox" class="chk" ${isDone ? 'checked' : ''} onclick="toggleCheck('${item.id}', this, true)">
+              </td>
+              <td><code>${item.id}</code></td>
+              <td><span class="tag">${item.category}</span></td>
+              <td><strong>${item.title}</strong><br><span style="font-size: 11.5px; color: var(--text-muted);">${item.desc}</span></td>
+              <td><span>${item.fix}</span></td>
+              <td><span class="badge ${priorityBadge}">${item.priority}</span></td>
+              <td>
+                <input type="text" class="remarks-input" placeholder="Add remark..." value="${remarkVal.replace(/"/g, '&quot;')}" onblur="updateRemark('${item.id}', this.value, true)">
+              </td>
+            `;
+            tbody.appendChild(tr);
+          });
+
+        } else {
+          // Render Page Audits Tables (Assigned To removed)
+          sectionDiv.innerHTML = `
+            <div class="section-title">
+              <span>📂</span> ${title}
+              <span class="section-badge">On-Page URL Audit</span>
+            </div>
+            <div class="table-wrap">
+              <table id="tbl-${key}">
+                <thead>
+                  <tr>
+                    <th class="checkbox-cell" style="width: 60px;">Done</th>
+                    <th style="width: 70px;">ID</th>
+                    <th style="width: 160px;">URL Path</th>
+                    <th style="width: 220px;">Title Tag Target</th>
+                    <th style="width: 240px;">Meta Description Target</th>
+                    <th style="width: 180px;">H1 Heading Target</th>
+                    <th style="width: 220px;">Primary Target Keywords</th>
+                    <th style="width: 100px;">Word Target</th>
+                    <th style="width: 130px;">Schema Type</th>
+                    <th style="width: 240px;">Alt Tags & EEAT Recommendations</th>
+                    <th style="width: 240px;">Remarks / Progress Notes</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-${key}"></tbody>
+              </table>
+            </div>
+          `;
+          root.appendChild(sectionDiv);
+
+          const tbody = document.getElementById(`tbody-${key}`);
+          const items = AUDIT_DATA.filter(i => i.category === key);
+
+          items.forEach(item => {
+            const isDone = checkedState[item.id] || false;
+            const tr = document.createElement('tr');
+            tr.className = 'main-row';
+            tr.id = `row-${item.id}`;
+            if (isDone) tr.className += ' done-row';
+
+            const remarkVal = remarksState[item.id] || '';
+
+            // Keyword tags format
+            let keywordFormat = '';
+            item.kws.split(',').forEach(k => {
+              keywordFormat += `<span class="tag tag-kw">${k.trim()}</span> `;
+            });
+
+            tr.innerHTML = `
+              <td class="checkbox-cell">
+                <input type="checkbox" class="chk" ${isDone ? 'checked' : ''} onclick="toggleCheck('${item.id}', this, false)">
+              </td>
+              <td><code>${item.id}</code></td>
+              <td><strong>${item.path}</strong></td>
+              <td><span>${item.title}</span></td>
+              <td><span>${item.desc}</span></td>
+              <td><span>${item.h1}</span></td>
+              <td><div class="tag-container">${keywordFormat}</div></td>
+              <td><span class="tag">${item.wc}</span></td>
+              <td><code>${item.schema}</code></td>
+              <td>
+                <div style="font-size: 11.5px; color: var(--text-muted); margin-bottom: 4px;"><strong>Alt:</strong> ${item.alt}</div>
+                <div style="font-size: 11.5px; color: var(--text-muted);"><strong>EEAT:</strong> ${item.eeat}</div>
+              </td>
+              <td>
+                <input type="text" class="remarks-input" placeholder="Add remark..." value="${remarkVal.replace(/"/g, '&quot;')}" onblur="updateRemark('${item.id}', this.value, false)">
+              </td>
+            `;
+            tbody.appendChild(tr);
+          });
+        }
+      });
+
+      // Render History Log Section at the very end
+      const historyDiv = document.createElement('div');
+      historyDiv.className = 'section-container';
+      historyDiv.setAttribute('data-category', 'history');
+      historyDiv.innerHTML = getHistoryLogHTMLMarkup();
+      root.appendChild(historyDiv);
+    }
+
+    function getHistoryLogHTMLMarkup() {
+      return `
+        <div class="history-panel">
+          <div class="history-header">
+            <div class="history-title">
+              <span>🕒</span> ${CATEGORIES.history}
+            </div>
+            <div class="history-filters">
+              <label>
+                <input type="checkbox" id="history-5day-toggle" onclick="renderHistoryLog()">
+                Show last 5 days changes only
+              </label>
+              <button class="btn btn-secondary btn-danger" onclick="clearHistoryLog()" style="padding: 6px 12px; font-size: 12px;">
+                🗑️ Clear History Log
+              </button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table style="table-layout: auto;">
+              <thead>
+                <tr>
+                  <th style="width: 160px;">Timestamp</th>
+                  <th style="width: 90px;">Item ID</th>
+                  <th style="width: 150px;">Action Type</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-history-log"></tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // SEARCH FILTER LOGIC
+    function triggerFilter() {
+      const searchVal = document.getElementById('search-filter').value.toLowerCase();
+      const sections = document.querySelectorAll('.section-container');
+
+      sections.forEach(sec => {
+        const cat = sec.getAttribute('data-category');
+
+        if (cat === 'history') {
+          // History section filtering
+          const rows = sec.querySelectorAll('#tbody-history-log tr');
+          rows.forEach(r => {
+            const text = r.innerText.toLowerCase();
+            r.style.display = text.includes(searchVal) ? '' : 'none';
+          });
+          return;
+        }
+
+        // Checklist tables filtering
+        const rows = sec.querySelectorAll('tbody tr.main-row');
+        let visibleRows = 0;
+
+        rows.forEach(row => {
+          const text = row.innerText.toLowerCase();
+          
+          // Also check values in remarks inputs
+          const remarkInput = row.querySelector('.remarks-input');
+          const remarkText = remarkInput ? remarkInput.value.toLowerCase() : '';
+
+          const matchesSearch = text.includes(searchVal) || remarkText.includes(searchVal);
+
+          if (matchesSearch) {
+            row.style.display = '';
+            visibleRows++;
+          } else {
+            row.style.display = 'none';
+          }
+        });
+
+        if (visibleRows > 0) {
+          sec.style.display = '';
+        } else {
+          sec.style.display = 'none';
+        }
+      });
+    }
+
+    // --- HISTORY LOG PANEL RENDERING ---
+    function renderHistoryLog() {
+      const tbody = document.getElementById('tbody-history-log');
+      const toggle5Day = document.getElementById('history-5day-toggle');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      const showLast5DaysOnly = toggle5Day ? toggle5Day.checked : false;
+      let displayLogs = historyLog;
+
+      if (showLast5DaysOnly) {
+        const fiveDaysAgo = new Date();
+        fiveDaysAgo.setDate(fiveDaysAgo.getDate() - 5);
+        displayLogs = historyLog.filter(h => new Date(h.timestamp) >= fiveDaysAgo);
+      }
+
+      // Render only the last 30 entries in the UI
+      const sliceLogs = displayLogs.slice(0, 30);
+
+      if (sliceLogs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: var(--text-muted); padding: 16px;">No history log entries found. Checked items and updated remarks appear here.</td></tr>`;
+        return;
+      }
+
+      sliceLogs.forEach(log => {
+        const eventDate = new Date(log.timestamp);
+        const formattedTime = eventDate.toLocaleString('en-GB', {
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
+        });
+
+        const row = document.createElement('tr');
+        const rowId = `row-${log.id}`;
+        
+        row.innerHTML = `
+          <td><code style="font-size: 11px;">${formattedTime}</code></td>
+          <td><a href="#${rowId}" class="history-id-link"><code>${log.id}</code></a></td>
+          <td><span class="badge ${log.action.includes('Done') ? 'badge-green' : (log.action.includes('Remarks') ? 'badge-purple' : 'badge-yellow')}">${log.action}</span></td>
+          <td><span>${log.details}</span></td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    function clearHistoryLog() {
+      if (confirm("Clear all history logs? This will reset the history feed list.")) {
+        historyLog = [];
+        lsSet(HISTORY_STORAGE_KEY, JSON.stringify(historyLog));
+        renderHistoryLog();
+        toast("History log cleared!");
+      }
+    }
+
+    function toast(text) {
+      const toastEl = document.getElementById('toast-notif');
+      const msgEl = document.getElementById('toast-message');
+      if (msgEl && toastEl) {
+        msgEl.innerText = text;
+        toastEl.classList.add('show');
+        setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 3000);
+      }
+    }
+
+    // --- SHEETJS EXCEL DOWNLOADER (Assigned To removed) ---
+    function exportChecklistExcel() {
+      const wb = XLSX.utils.book_new();
+
+      // 1. SUMMARY SHEET
+      const allGlobal = GLOBAL_FIXES.length;
+      let doneGlobal = 0;
+      GLOBAL_FIXES.forEach(g => { if (checkedState[g.id]) doneGlobal++; });
+
+      const allPage = AUDIT_DATA.length;
+      let donePage = 0;
+      AUDIT_DATA.forEach(p => { if (checkedState[p.id]) donePage++; });
+
+      const totalItems = allGlobal + allPage;
+      const totalCompleted = doneGlobal + donePage;
+      const pct = totalItems > 0 ? Math.round((totalCompleted / totalItems) * 100) : 0;
+
+      const summaryData = [
+        ['Fone Doctors — SEO Master Checklist & Audit Summary'],
+        ['Generated On:', new Date().toLocaleString()],
+        ['Domain:', 'https://fonedoctors.co.uk/'],
+        [''],
+        ['Metric', 'Total Fixes', 'Completed Fixes', 'Progress (%)'],
+        ['Global Technical & On-Page Fixes', allGlobal, doneGlobal, allGlobal > 0 ? Math.round((doneGlobal/allGlobal)*100) : 0],
+        ['Page-by-Page URL Audits', allPage, donePage, allPage > 0 ? Math.round((donePage/allPage)*100) : 0],
+        ['OVERALL SEO PROGRESS', totalItems, totalCompleted, pct + '%']
+      ];
+      const wsSummary = XLSX.utils.aoa_to_sheet(summaryData);
+      wsSummary['!cols'] = [{ wch: 35 }, { wch: 15 }, { wch: 15 }, { wch: 20 }];
+      XLSX.utils.book_append_sheet(wb, wsSummary, 'Summary');
+
+      // 2. GLOBAL FIXES SHEET
+      const globalHeaders = ['Status', 'ID', 'Category', 'Title', 'Description', 'Step-by-Step Fix', 'Priority', 'Remarks'];
+      const globalRows = GLOBAL_FIXES.map(g => [
+        checkedState[g.id] ? 'Done' : 'Pending',
+        g.id,
+        g.category,
+        g.title,
+        g.desc,
+        g.fix,
+        g.priority,
+        remarksState[g.id] || ''
+      ]);
+      const wsGlobal = XLSX.utils.aoa_to_sheet([globalHeaders, ...globalRows]);
+      wsGlobal['!cols'] = globalHeaders.map(() => ({ wch: 20 }));
+      XLSX.utils.book_append_sheet(wb, wsGlobal, 'Global Fixes');
+
+      // 3. PAGE AUDITS SHEET (ALL 41 PLANNED SITEMAP URLS CONSOLIDATED)
+      const pageHeaders = [
+        'Status', 'ID', 'Category', 'URL Path', 'Title Tag Target', 'Meta Description Target',
+        'H1 Heading Target', 'H2/H3 Structure Hierarchy', 'Primary Target Keywords', 'Word Target',
+        'Schema Type', 'Alt Tags Recommendations', 'Internal Link Directions', 'EEAT & CRO Recommendations', 'Remarks'
+      ];
+      const pageRows = AUDIT_DATA.map(p => [
+        checkedState[p.id] ? 'Done' : 'Pending',
+        p.id,
+        p.category,
+        p.path,
+        p.title || 'N/A',
+        p.desc || 'N/A',
+        p.h1 || 'N/A',
+        p.structure || 'N/A',
+        p.kws || 'N/A',
+        p.wc || 'N/A',
+        p.schema || 'N/A',
+        p.alt || 'N/A',
+        p.links || 'N/A',
+        p.eeat || 'N/A',
+        remarksState[p.id] || ''
+      ]);
+      const wsPage = XLSX.utils.aoa_to_sheet([pageHeaders, ...pageRows]);
+      wsPage['!cols'] = pageHeaders.map(() => ({ wch: 20 }));
+      XLSX.utils.book_append_sheet(wb, wsPage, 'Page Audits');
+
+      // 4. CHANGE HISTORY LOG SHEET
+      const historyHeaders = ['Timestamp', 'Item ID', 'Action', 'Details'];
+      const historyRows = historyLog.map(h => [
+        h.timestamp,
+        h.id,
+        h.action,
+        h.details
+      ]);
+      const wsHistory = XLSX.utils.aoa_to_sheet([historyHeaders, ...historyRows]);
+      wsHistory['!cols'] = historyHeaders.map(() => ({ wch: 20 }));
+      XLSX.utils.book_append_sheet(wb, wsHistory, 'Change History Log');
+
+      XLSX.writeFile(wb, 'FoneDoctors-Complete-SEO-Checklist.xlsx');
+      toast("Master Excel Workbook downloaded!");
+    }
+  </script>
+</body>
+</html>
